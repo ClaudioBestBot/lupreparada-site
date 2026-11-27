@@ -1,0 +1,55 @@
+name: Decodificar imagens
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets-src/**"
+      - ".github/workflows/decode-assets.yml"
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decodificar imagens e enviar para a main
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for f in assets-src/*; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f")
+            name=${name%.b64}
+            base64 -d "$f" > "assets/$name"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Nenhuma imagem nova."
+          else
+            git commit -m "Adiciona as imagens do site da Lu Preparada."
+            git push
+          fi
+      - name: Ativar GitHub Pages na branch main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          code=$(curl -sS -o /tmp/pages-out.json -w "%{http_code}" \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/ClaudioBestBot/lupreparada-site/pages \
+            -d '{"source":{"branch":"main","path":"/"}}')
+          echo "POST /pages HTTP $code"
+          cat /tmp/pages-out.json
+          echo
+          if [ "$code" = "201" ] || [ "$code" = "409" ]; then
+            exit 0
+          fi
+          exit 0

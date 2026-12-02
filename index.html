@@ -30,6 +30,9 @@
     .card h2 { margin:0 0 8px; color:var(--purple); font-size:20px; }
     .card p { margin:0; color:var(--soft); }
     .card span { display:inline-block; margin-top:12px; color:var(--orange); font-weight:800; }
+    .checklist-free { margin-top:34px; padding:22px 24px; border:2px solid rgba(75,42,94,.12); border-radius:22px; background:#FFF9F0; }
+    .checklist-free h2 { margin:0 0 8px; color:var(--purple); font-size:22px; }
+    .checklist-free p { margin:0 0 16px; max-width:640px; color:var(--soft); }
     .ebook { margin-top:34px; padding:28px; border-radius:28px; background:var(--purple); color:var(--cream); }
     .ebook h2 { margin:0 0 8px; font-size:26px; }
     .ebook p { margin:0 0 18px; max-width:640px; }
@@ -38,14 +41,14 @@
     @media (max-width:560px) {
       .topbar { min-height:68px; padding:20px 16px 10px; gap:4px; } .brand { gap:6px; font-size:17px; flex-shrink:0; } .brand-mark { width:36px; height:36px; font-size:13px; } nav { justify-content:flex-start; gap:2px; } nav a { padding:5px 3px; font-size:10px; }
       main { padding:18px 16px; } .page-photo { border-radius:22px; } h1 { margin-top:22px; font-size:28px; } .intro { font-size:15px; }
-      .cta.ghost { margin:10px 0 0; } .grid { grid-template-columns:1fr; } footer { margin-top:24px; padding:20px 16px 30px; flex-direction:column; }
+      .cta.ghost { margin:10px 0 0; } .grid { grid-template-columns:1fr; } .checklist-free { padding:20px 18px; } footer { margin-top:24px; padding:20px 16px 30px; flex-direction:column; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Lu Preparada — início"><span class="brand-mark" aria-hidden="true">LP</span><span>Lu Preparada</span></a>
-    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html">Calculadora</a><a href="ebook.html">E-book</a></nav>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="#checklist-72h">Checklist</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html">Calculadora</a><a href="ebook.html">E-book</a></nav>
   </header>
   <main>
     <img class="page-photo" src="assets/familia-home.jpg" alt="A família da Lu reunida em casa">
@@ -57,6 +60,11 @@
       <a class="card" href="calculadora.html"><h2>Calculadora</h2><p>Quanto de água e comida sua casa precisa, contando pessoas e pets.</p><span>Fazer a conta</span></a>
       <a class="card" href="dicas.html"><h2>Dicas da Lu</h2><p>Combinados de família, pontos de encontro e hábitos que evitam improviso.</p><span>Ler as dicas</span></a>
       <a class="card" href="ebook.html"><h2>Guia de Resiliência</h2><p>O passo a passo completo de 72 horas, 14 dias e 90 dias.</p><span>Conhecer o e-book</span></a>
+    </section>
+    <section class="checklist-free" id="checklist-72h" aria-label="Checklist grátis do kit de 72 horas">
+      <h2>Checklist grátis do kit de 72 horas</h2>
+      <p>Imprima a lista e guarde junto com os documentos da família.</p>
+      <a class="cta" href="downloads/checklist-kit-72h-lu-preparada.pdf" download="checklist-kit-72h-lu-preparada.pdf">Baixar o checklist (PDF)</a>
     </section>
     <section class="ebook" aria-label="E-book">
       <h2>Guia de Resiliência: 72 horas, 14 dias e 90 dias</h2>

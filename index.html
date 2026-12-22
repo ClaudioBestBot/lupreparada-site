@@ -30,6 +30,8 @@
     .cta { display:inline-block; padding:14px 26px; border-radius:999px; background:var(--orange); color:#fff; font-weight:800; text-decoration:none; text-align:center; }
     .cta.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
     .cta.light { background:var(--cream); color:var(--purple); }
+    .drive-link { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; color:var(--soft); font-size:14px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    .ebook .drive-link { color:var(--cream); }
     a:focus-visible { outline:3px solid var(--purple); outline-offset:3px; }
     .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:34px; }
     .card { display:block; min-height:150px; padding:22px; border:2px solid rgba(75,42,94,.12); border-radius:22px; background:#FFF9F0; text-decoration:none; }
@@ -54,7 +56,7 @@
     @media (max-width:560px) {
       .topbar { min-height:68px; padding:20px 16px 10px; gap:8px; flex-wrap:wrap; align-items:flex-start; } .brand { gap:6px; font-size:17px; flex-shrink:0; } .brand-mark { width:36px; height:36px; font-size:13px; } nav { flex:1 0 100%; justify-content:flex-start; flex-wrap:wrap; overflow:visible; white-space:normal; gap:6px 10px; } nav a { padding:6px 2px; font-size:13px; }
       main { padding:18px 16px; } .page-photo { border-radius:22px; } h1 { margin-top:22px; font-size:28px; } .intro { font-size:15px; }
-      .cta, .cta.ghost { width:100%; } .cta-row { flex-direction:column; align-items:stretch; }
+      .cta, .cta.ghost { width:100%; } .cta-row { flex-direction:column; align-items:stretch; } .drive-link { display:flex; justify-content:center; width:100%; }
       .grid { grid-template-columns:1fr; } .checklist-free { padding:20px 18px; } .ebook { padding:22px 18px; } .ebook h2 { font-size:22px; }
       footer { margin-top:24px; padding:20px 16px 30px; flex-direction:column; }
     }
@@ -73,6 +75,7 @@
       <a class="cta" href="downloads/Preparado_Nao_Apavorado_Lu_Preparada.pdf" download="Preparado_Nao_Apavorado_Lu_Preparada.pdf">Baixar guia gratuito (PDF · 40 páginas · ~4 MB)</a>
       <a class="cta ghost" href="kit-72h.html">Começar pelo Kit 72h</a>
     </div>
+    <a class="drive-link" href="https://drive.google.com/file/d/1cARoDkOThbsG4H9SPi0SPd1jVptynOpt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir ou baixar pelo Google Drive</a>
     <section class="grid" aria-label="Por onde começar">
       <a class="card" href="kit-72h.html"><h2>Kit 72h</h2><p>Água, comida, luz, rádio e documentos para os três primeiros dias.</p><span>Ver a lista</span></a>
       <a class="card" href="calculadora.html"><h2>Calculadora</h2><p>Quanto de água e comida sua casa precisa, contando pessoas e pets.</p><span>Fazer a conta</span></a>
@@ -89,9 +92,7 @@
             <a class="cta" href="downloads/Preparado_Nao_Apavorado_Lu_Preparada.pdf" download="Preparado_Nao_Apavorado_Lu_Preparada.pdf">Baixar guia gratuito (PDF · 40 páginas · ~4 MB)</a>
             <a class="cta light" href="ebook.html">Ver a prévia do guia</a>
           </div>
-          <!-- Link secundário do Google Drive: quando Claudio enviar o endereço, acrescente aqui
-               <a class="cta light" href="URL_DO_GOOGLE_DRIVE" target="_blank" rel="noopener">Abrir no Google Drive</a>
-          -->
+          <a class="drive-link" href="https://drive.google.com/file/d/1cARoDkOThbsG4H9SPi0SPd1jVptynOpt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir ou baixar pelo Google Drive</a>
         </div>
       </div>
     </section>

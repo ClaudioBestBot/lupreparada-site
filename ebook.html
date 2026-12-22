@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#4B2A5E">
-  <meta name="description" content="Um guia prático para organizar a casa e a família em 72 horas, 14 dias e 90 dias.">
+  <meta name="description" content="Preparado, não apavorado · Casa em dia, família tranquila. Guia gratuito com o kit de 72 horas, cuidados em casa e 5 guias rápidos de 1 página.">
+  <meta property="og:title" content="Preparado, não apavorado · Casa em dia, família tranquila">
+  <meta property="og:description" content="Guia gratuito da Lu Preparada para baixar em PDF: kit de 72 horas, imprevistos em casa e 5 guias rápidos para a geladeira.">
+  <meta property="og:image" content="assets/guia-capa.png">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="https://static.hotmart.com/css/hotmart-fb.min.css">
-  <script async src="https://static.hotmart.com/checkout/widget.min.js" onload="document.documentElement.dataset.hotmartWidget='loaded'" onerror="document.documentElement.dataset.hotmartWidget='failed'"></script>
-  <title>Guia de Resiliência — Lu Preparada</title>
+  <title>Preparado, não apavorado — Lu Preparada</title>
   <style>
     :root { --orange:#F28C38; --purple:#4B2A5E; --cream:#FFF4E6; --ink:#321B40; --soft:#60496A; }
     * { box-sizing:border-box; }
@@ -22,40 +24,46 @@
     nav a { flex:0 0 auto; padding:6px 4px; border-radius:999px; color:var(--purple); font-size:12px; font-weight:700; text-decoration:none; }
     main { max-width:1120px; margin:0 auto; padding:24px; }
     .intro-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr); align-items:center; gap:42px; }
-    h1 { margin:0 0 14px; color:var(--purple); font-size:44px; line-height:1.05; }
+    h1 { margin:0 0 14px; color:var(--purple); font-size:40px; line-height:1.08; }
+    .kicker { display:inline-block; margin:0 0 12px; padding:6px 12px; border-radius:999px; background:#E7F3EA; color:#1F6B3A; font-size:13px; font-weight:800; }
     .subtitle { max-width:620px; margin:0 0 22px; color:var(--soft); font-size:18px; }
-    .cover { display:block; width:100%; max-height:510px; aspect-ratio:4/5; object-fit:contain; object-position:center; }
-    .ebook-button { min-height:52px; display:inline-flex; align-items:center; justify-content:center; padding:12px 24px; border-radius:999px; background:var(--orange); color:var(--ink); font-weight:800; text-decoration:none; }
+    .cover { display:block; width:100%; max-height:560px; aspect-ratio:1075/1521; object-fit:contain; object-position:center; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .ebook-button { min-height:52px; display:inline-flex; align-items:center; justify-content:center; padding:12px 24px; border-radius:999px; background:var(--orange); color:#fff; font-weight:800; text-decoration:none; text-align:center; }
     .ebook-button:hover { filter:brightness(1.04); }
+    .ebook-button.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+    .drive-link { display:inline-flex; align-items:center; min-height:44px; margin-top:6px; color:var(--soft); font-size:14px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
     a:focus-visible { outline:3px solid var(--purple); outline-offset:3px; }
     .section { margin-top:48px; }
     .section h2 { margin:0 0 18px; color:var(--purple); font-size:28px; }
     .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .card { min-height:150px; padding:22px; border:2px solid rgba(75,42,94,.12); border-radius:22px; background:#FFF9F0; color:var(--purple); font-size:19px; font-weight:800; }
-    .preview { max-width:900px; width:100%; height:auto; display:block; margin:0 auto; border-radius:18px; box-shadow:0 18px 42px rgba(50,27,64,.2); }
-    .image-placeholder { min-height:300px; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; border:2px dashed rgba(75,42,94,.3); border-radius:22px; background:#FFF9F0; color:var(--soft); text-align:center; }
-    .cover-placeholder { min-height:340px; }
+    .card { min-height:150px; padding:22px; border:2px solid rgba(75,42,94,.12); border-radius:22px; background:#FFF9F0; color:var(--purple); }
+    .card strong { display:block; margin-bottom:8px; font-size:19px; }
+    .card p { margin:0; color:var(--soft); font-weight:400; }
+    .preview { max-width:720px; width:100%; height:auto; display:block; margin:0 auto; border-radius:18px; box-shadow:0 18px 42px rgba(50,27,64,.2); }
+    .preview-caption { max-width:720px; margin:12px auto 0; color:var(--soft); font-size:14px; text-align:center; }
     .final-cta { margin-top:36px; text-align:center; }
     .note { margin:28px 0 0; color:var(--soft); font-size:14px; text-align:center; }
     footer { max-width:1120px; margin:38px auto 0; padding:24px; display:flex; justify-content:space-between; gap:20px; color:#6D4780; font-size:14px; }
-    @media (max-width:820px) { .intro-layout { gap:28px; } h1 { font-size:38px; } .cards { grid-template-columns:1fr; } }
+    @media (max-width:820px) { .intro-layout { gap:28px; } h1 { font-size:34px; } .cards { grid-template-columns:1fr; } }
     @media (max-width:560px) {
-      .topbar { min-height:68px; flex-wrap:nowrap; justify-content:space-between; padding:20px 16px 10px; gap:4px; }
+      .topbar { min-height:68px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; padding:20px 16px 10px; gap:8px; }
       .brand { gap:6px; font-size:17px; }
       .brand-mark { width:36px; height:36px; font-size:13px; }
-      nav { justify-content:flex-start; gap:2px; }
-      nav a { padding:5px 3px; font-size:10px; }
+      nav { flex:1 0 100%; justify-content:flex-start; flex-wrap:wrap; overflow:visible; white-space:normal; gap:6px 10px; }
+      nav a { padding:6px 2px; font-size:13px; }
       main { padding:18px 16px; }
       .intro-layout { grid-template-columns:1fr; gap:22px; }
-      h1 { font-size:30px; }
+      h1 { font-size:28px; }
       .subtitle { font-size:16px; }
-      .cover { max-height:420px; }
+      .cover { max-height:460px; }
       .section { margin-top:36px; }
       .section h2 { font-size:24px; }
-      .card { min-height:0; padding:18px; font-size:17px; }
-      .image-placeholder { min-height:220px; }
-      .cover-placeholder { min-height:280px; }
+      .card { min-height:0; padding:18px; }
+      .card strong { font-size:17px; }
+      .cta-row { flex-direction:column; align-items:stretch; }
       .ebook-button { width:100%; }
+      .drive-link { display:flex; justify-content:center; width:100%; }
       footer { margin-top:24px; padding:20px 16px 30px; flex-direction:column; }
     }
   </style>
@@ -63,58 +71,47 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Lu Preparada — início"><span class="brand-mark" aria-hidden="true">LP</span><span>Lu Preparada</span></a>
-    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html">Calculadora</a><a href="ebook.html" aria-current="page">E-book</a></nav>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html">Calculadora</a><a href="ebook.html" aria-current="page">Guia</a></nav>
   </header>
   <main>
     <section class="intro-layout" aria-labelledby="ebook-title">
       <div>
-        <h1 id="ebook-title">Guia de Resiliência: 72 horas, 14 dias e 90 dias</h1>
-        <p class="subtitle">Preparado, não apavorado. Um guia prático para organizar a casa e a família, um passo de cada vez.</p>
-        <a class="ebook-button hotmart-fb hotmart__button-checkout" href="https://pay.hotmart.com/S108575243L?checkoutMode=2" target="_blank" rel="noopener noreferrer" onclick="return false;">Quero o e-book</a>
+        <p class="kicker">Guia gratuito</p>
+        <h1 id="ebook-title">Preparado, não apavorado · Casa em dia, família tranquila</h1>
+        <p class="subtitle">Um guia calmo para organizar a casa: o kit de 72 horas, os cuidados do dia a dia e o que fazer, sem pressa, quando algo sai do normal.</p>
+        <div class="cta-row">
+          <a class="ebook-button" href="downloads/Preparado_Nao_Apavorado_Lu_Preparada.pdf" download="Preparado_Nao_Apavorado_Lu_Preparada.pdf">Baixar guia gratuito (PDF · 40 páginas · ~4 MB)</a>
+        </div>
+        <a class="drive-link" href="https://drive.google.com/file/d/1cARoDkOThbsG4H9SPi0SPd1jVptynOpt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir ou baixar pelo Google Drive</a>
       </div>
       <div>
-        <img class="cover" data-image="assets/ebook-capa.png" alt="Capa do Guia de Resiliência">
-        <div class="image-placeholder cover-placeholder" id="cover-placeholder" hidden>Imagem aguardada: <strong>app/assets/ebook-capa.png</strong></div>
+        <img class="cover" src="assets/guia-capa.png" alt="Capa do guia Preparado, não apavorado · Casa em dia, família tranquila">
       </div>
     </section>
 
     <section class="section" aria-labelledby="contents-title">
       <h2 id="contents-title">O que você vai encontrar</h2>
       <div class="cards">
-        <article class="card">72 horas: o kit básico para os primeiros dias</article>
-        <article class="card">14 dias: estoque, água e rotina da casa</article>
-        <article class="card">90 dias: planejamento e revisão do preparo</article>
+        <article class="card"><strong>Kit de 72 horas</strong><p>Água, comida, luz, documentos e um plano simples para os três primeiros dias.</p></article>
+        <article class="card"><strong>Casa no dia a dia</strong><p>Cuidados em casa e o que fazer, com calma, em chuva forte, falta de luz, calor, ventania e pequenos acidentes.</p></article>
+        <article class="card"><strong>5 guias rápidos</strong><p>Páginas de 1 folha, prontas para imprimir e colar na geladeira: chuva forte, calor extremo, queda de energia, enchente e ventania.</p></article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="preview-title">
-      <h2 id="preview-title">Dê uma espiada</h2>
-      <img class="preview" data-image="assets/ebook-previa.png" alt="Prévia das páginas do Guia de Resiliência">
-      <div class="image-placeholder" id="preview-placeholder" hidden>Imagem aguardada: <strong>app/assets/ebook-previa.png</strong></div>
+      <h2 id="preview-title">Prévia: checklist do kit de 72 horas</h2>
+      <img class="preview" src="assets/guia-previa-checklist-72h.png" alt="Prévia da página 5 do guia, com o checklist do kit de 72 horas">
+      <p class="preview-caption">Página 5 do guia. Pode ser impressa e destacada para a pasta de emergência.</p>
     </section>
 
-    <div class="final-cta"><a class="ebook-button hotmart-fb hotmart__button-checkout" href="https://pay.hotmart.com/S108575243L?checkoutMode=2" target="_blank" rel="noopener noreferrer" onclick="return false;">Quero o e-book</a></div>
-    <p class="note">Material educativo. Não substitui as orientações da Defesa Civil.</p>
+    <div class="final-cta">
+      <div class="cta-row" style="justify-content:center;">
+        <a class="ebook-button" href="downloads/Preparado_Nao_Apavorado_Lu_Preparada.pdf" download="Preparado_Nao_Apavorado_Lu_Preparada.pdf">Baixar guia gratuito (PDF · 40 páginas · ~4 MB)</a>
+      </div>
+      <a class="drive-link" href="https://drive.google.com/file/d/1cARoDkOThbsG4H9SPi0SPd1jVptynOpt/view?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir ou baixar pelo Google Drive</a>
+    </div>
+    <p class="note">Material educativo. Não substitui as orientações da Defesa Civil (199), dos bombeiros (193) nem de profissionais de saúde.</p>
   </main>
   <footer><strong>Lu Preparada</strong><span>Preparado, não apavorado.</span></footer>
-  <script>
-    document.querySelectorAll('.hotmart__button-checkout').forEach((button) => {
-      button.addEventListener('click', (event) => {
-        if (document.documentElement.dataset.hotmartWidget === 'loaded') return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        window.open(button.href, '_blank', 'noopener,noreferrer');
-      });
-    });
-
-    document.querySelectorAll('img[data-image]').forEach((image) => {
-      image.addEventListener('error', () => {
-        image.hidden = true;
-        const fallbackId = image.classList.contains('cover') ? 'cover-placeholder' : 'preview-placeholder';
-        document.getElementById(fallbackId).hidden = false;
-      }, { once: true });
-      image.src = image.dataset.image;
-    });
-  </script>
 </body>
 </html>

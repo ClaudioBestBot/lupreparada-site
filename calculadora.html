@@ -37,14 +37,16 @@
     .checklist { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
     .checklist li { padding:6px 12px; border-radius:999px; background:var(--cream); }
     .note { margin:18px 0 0; color:var(--soft); font-size:14px; }
+    .guide-cta { margin-top:24px; }
+    .guide-cta a { display:inline-block; padding:14px 22px; border-radius:999px; background:var(--orange); color:#fff; font-weight:800; text-decoration:none; text-align:center; }
     footer { max-width:1120px; margin:38px auto 0; padding:24px; display:flex; justify-content:space-between; gap:20px; color:#6D4780; font-size:14px; }
     @media (max-width:560px) {
-      .topbar { min-height:68px; flex-wrap:nowrap; justify-content:space-between; padding:20px 16px 10px; gap:4px; }
+      .topbar { min-height:68px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; padding:20px 16px 10px; gap:8px; }
       .brand { gap:6px; font-size:17px; flex-shrink:0; }
       .brand-mark { width:36px; height:36px; font-size:13px; }
-      nav { flex:1; min-width:0; justify-content:flex-start; gap:2px; overflow-x:auto; scrollbar-width:none; }
-      nav::-webkit-scrollbar { display:none; }
-      nav a { flex:0 0 auto; padding:5px 3px; font-size:10px; }
+      nav { flex:1 0 100%; min-width:0; justify-content:flex-start; flex-wrap:wrap; gap:6px 10px; overflow:visible; white-space:normal; }
+      nav a { flex:0 0 auto; padding:6px 2px; font-size:13px; }
+      .guide-cta a { width:100%; }
       main { padding:18px 16px; }
       h1 { font-size:28px; }
       .calculator { padding:18px; }
@@ -57,7 +59,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Lu Preparada — início"><span class="brand-mark" aria-hidden="true">LP</span><span>Lu Preparada</span></a>
-    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html" aria-current="page">Calculadora</a><a href="ebook.html">E-book</a></nav>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html" aria-current="page">Calculadora</a><a href="ebook.html">Guia</a></nav>
   </header>
   <main>
     <h1>Calculadora do Kit 72h</h1>
@@ -83,6 +85,7 @@
         </ul>
       </section>
       <p class="note">Valores de referência para planejamento. Siga sempre as orientações da Defesa Civil.</p>
+      <p class="guide-cta"><a href="downloads/Preparado_Nao_Apavorado_Lu_Preparada.pdf" download="Preparado_Nao_Apavorado_Lu_Preparada.pdf">Baixar guia gratuito (PDF · 40 páginas · ~4 MB)</a></p>
     </form>
   </main>
   <footer><strong>Lu Preparada</strong><span>Preparado, não apavorado.</span></footer>

@@ -125,6 +125,7 @@ async function main() {
 
     await pagina.goto(`${BASE}/maltix.html?ep=01`, { waitUntil: "networkidle" });
     ok(await pagina.locator("#texto-tela").textContent().then((t) => t.includes("valor total")), "?ep=01 mostra o valor total");
+    ok(await pagina.getByRole("button", { name: "Prefiro parar por aqui" }).isVisible(), "episódio 1 oferece pausa");
     ok(await pagina.locator("#moeda").isHidden(), "a moeda não aparece no início");
     ok(await pagina.locator("#acoes-finais").isHidden(), "botões da tela final ocultos no início");
     ok(await pagina.locator("#btn-voltar").isVisible(), "Voltar visível");
@@ -189,7 +190,16 @@ async function main() {
     ok(htmlHome.includes("Converse com o Maltix"), "home tem o card do Maltix");
     ok(htmlHome.includes("Inclui calculadora da família."), "card menciona a calculadora");
     ok((await home.locator("a.card-maltix").getAttribute("href")) === "maltix.html", "card leva a maltix.html");
+    ok((await home.locator("a.card-maltix").count()) === 1, "home tem um único card do Maltix");
     ok((await home.locator("nav a").count()) === 5, "menu do topo sem item novo");
+    ok(!/moeda f[ií]sica|contador|analytics/i.test(htmlHome), "home sem contador nem promessa de moeda física");
+
+    const kit = await contexto.newPage();
+    await kit.goto(`${BASE}/calculadora.html`, { waitUntil: "networkidle" });
+    ok((await kit.locator("h1").textContent()) === "Calculadora do Kit 72h", "calculadora do kit preservada");
+    ok(await kit.locator("#calculator-form.calculator").count() === 1, "painel do kit intacto");
+    await kit.getByRole("button", { name: "Calcular" }).click();
+    ok((await kit.locator("#water-result").textContent()).includes("litros"), "cálculo do kit continua funcionando");
 
     await pagina.goto(`${BASE}/maltix.html?calc=1`, { waitUntil: "networkidle" });
     ok(await pagina.locator("#calculadora").isVisible(), "?calc=1 abre a calculadora");
@@ -203,17 +213,46 @@ async function main() {
     await pagina.fill("#calc-dividas", "450");
     await pagina.getByRole("button", { name: "Calcular" }).click();
     ok(await pagina.locator("#resultado-calc").isVisible(), "resultado aparece depois de Calcular");
-    ok((await pagina.locator("#resultado-tipo").textContent()) === "Sobra", "calculadora mostra sobra");
+    ok((await pagina.locator("#resultado-tipo").textContent()) === "Sobra:", "calculadora mostra Sobra:");
     ok((await pagina.locator("#resultado-valor").textContent()) === "R$ 250,00", "valor da sobra no output");
-    ok((await pagina.locator("#resultado-msg").textContent()).includes("primeiro passo de negociação"), "mensagem de sobra");
-    await pagina.fill("#calc-renda", "2000");
-    await pagina.fill("#calc-gastos", "1800");
-    await pagina.fill("#calc-dividas", "400");
+    ok((await pagina.locator("#resultado-msg").textContent()) === "🐾 Pelos valores que você informou, existe uma sobra. Antes de assumir um novo compromisso, vamos lembrar das despesas eventuais e reservar uma margem para imprevistos?", "mensagem de sobra");
+    ok(await pagina.locator("#resultado-parcial").isHidden(), "sobra completa sem nota parcial");
+    await pagina.fill("#calc-dividas", "700");
     await pagina.getByRole("button", { name: "Calcular" }).click();
-    ok((await pagina.locator("#resultado-tipo").textContent()) === "Falta", "calculadora mostra falta");
+    ok((await pagina.locator("#resultado-tipo").textContent()) === "Saldo:", "3000-2300-700 = equilíbrio");
+    ok((await pagina.locator("#resultado-msg").textContent()).includes("não há folga nos gastos registrados"), "mensagem de equilíbrio");
+    await pagina.fill("#calc-dividas", "750");
+    await pagina.getByRole("button", { name: "Calcular" }).click();
+    ok((await pagina.locator("#resultado-tipo").textContent()) === "Falta:", "calculadora mostra Falta:");
+    ok((await pagina.locator("#resultado-valor").textContent()) === "R$ 50,00", "falta de R$ 50,00");
+    ok((await pagina.locator("#resultado-msg").textContent()) === "🐾 Encontrar uma diferença negativa pode assustar, mas agora temos um ponto de partida. Vamos organizar uma coisa de cada vez?", "mensagem de falta");
     ok(await pagina.locator("#resultado-link a").isVisible(), "falta oferece o episódio 1");
+    await pagina.fill("#calc-renda", "3000");
+    await pagina.fill("#calc-gastos", "2300");
+    await pagina.fill("#calc-dividas", "");
+    await pagina.getByRole("button", { name: "Calcular" }).click();
+    ok(await pagina.locator("#resultado-parcial").isVisible(), "parcial mostra a nota");
+    ok((await pagina.locator("#resultado-parcial").textContent()) === "Estimativa parcial. Faltam valores para saber quanto sobra ou falta.", "nota de estimativa parcial");
+    ok(await pagina.locator("#resultado-totais").isHidden(), "parcial não mostra sobra nem falta");
+    ok((await pagina.locator("#resultado-msg").textContent()) === "", "parcial sem mensagem de sobra ou falta");
+    await pagina.fill("#calc-dividas", "0");
+    await pagina.getByRole("button", { name: "Calcular" }).click();
+    ok((await pagina.locator("#resultado-tipo").textContent()) === "Sobra:", "parcelas 0 explícito = resultado completo");
+    ok((await pagina.locator("#resultado-valor").textContent()) === "R$ 700,00", "zero digitado dá sobra de R$ 700,00");
+    await pagina.fill("#calc-renda", "");
+    await pagina.fill("#calc-gastos", "");
+    await pagina.fill("#calc-dividas", "");
+    await pagina.getByRole("button", { name: "Calcular" }).click();
+    ok(await pagina.locator("#resultado-calc").isHidden(), "todos vazios não mostram resultado");
+    ok(await pagina.locator("#calc-pedido").isVisible(), "todos vazios pedem preenchimento");
+    ok((await pagina.locator("#calc-pedido").textContent()).includes("Preencha os valores"), "pedido de preenchimento junto da calculadora");
+    await pagina.fill("#calc-renda", "3000");
+    await pagina.fill("#calc-gastos", "2300");
+    await pagina.fill("#calc-dividas", "450");
+    await pagina.getByRole("button", { name: "Calcular" }).click();
     await pagina.locator("#btn-limpar-calc").click();
     ok((await pagina.inputValue("#calc-renda")) === "", "Limpar esvazia os campos");
+    ok(await pagina.locator("#resultado-calc").isHidden(), "Limpar apaga o resultado");
     await pagina.fill("#calc-renda", "1000");
     await pagina.reload({ waitUntil: "networkidle" });
     ok((await pagina.inputValue("#calc-renda")) === "", "valores somem ao recarregar");
@@ -302,6 +341,7 @@ async function main() {
       const txt = await readFile(join(RAIZ, arq), "utf8");
       ok(!/gênio|genio|genie|coruja|aixquiron|\bniko\b|campanha|finance genie/i.test(txt), `sem nomes reservados em ${arq}`);
       ok(!/google-analytics|gtag\(|facebook\.net|hotjar|localStorage|sessionStorage|document\.cookie/i.test(txt), `sem rastreamento em ${arq}`);
+      ok(!/moeda f[ií]sica|você ganhou dinheiro|prêmio em dinheiro/i.test(txt), `sem promessa de moeda física em ${arq}`);
     }
 
     ok(externos.length === 0, "nenhuma requisição a outro domínio: " + externos.join(", "));

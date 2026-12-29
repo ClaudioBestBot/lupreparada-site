@@ -37,10 +37,13 @@
     calcGastos: document.getElementById("calc-gastos"),
     calcDividas: document.getElementById("calc-dividas"),
     btnLimparCalc: document.getElementById("btn-limpar-calc"),
+    calcPedido: document.getElementById("calc-pedido"),
     resultadoCalc: document.getElementById("resultado-calc"),
+    resultadoTotais: document.getElementById("resultado-totais"),
     resultadoTipo: document.getElementById("resultado-tipo"),
     resultadoValor: document.getElementById("resultado-valor"),
     resultadoMsg: document.getElementById("resultado-msg"),
+    resultadoParcial: document.getElementById("resultado-parcial"),
     resultadoLink: document.getElementById("resultado-link"),
     anuncio: document.getElementById("anuncio"),
     controles: document.getElementById("controles"),
@@ -385,10 +388,14 @@
   }
 
   function limparResultadoCalc() {
+    els.calcPedido.hidden = true;
     els.resultadoCalc.hidden = true;
+    els.resultadoTotais.hidden = false;
     els.resultadoTipo.textContent = "Resultado";
     els.resultadoValor.textContent = "";
     els.resultadoMsg.textContent = "";
+    els.resultadoParcial.hidden = true;
+    els.resultadoParcial.textContent = "";
     els.resultadoLink.hidden = true;
   }
 
@@ -401,20 +408,54 @@
   }
 
   function mostrarResultadoCalc(resultado) {
+    if (!resultado.ok && resultado.vazio) {
+      els.resultadoCalc.hidden = true;
+      els.resultadoTotais.hidden = true;
+      els.resultadoTipo.textContent = "";
+      els.resultadoValor.textContent = "";
+      els.resultadoMsg.textContent = "";
+      els.resultadoParcial.hidden = true;
+      els.resultadoParcial.textContent = "";
+      els.resultadoLink.hidden = true;
+      els.calcPedido.hidden = false;
+      els.calcPedido.textContent = resultado.erro;
+      mostrarStatus("");
+      anunciar(resultado.erro);
+      return;
+    }
+    els.calcPedido.hidden = true;
+    mostrarStatus("");
     els.resultadoCalc.hidden = false;
     if (!resultado.ok) {
-      els.resultadoTipo.textContent = "Confira os campos";
-      els.resultadoValor.textContent = "—";
+      els.resultadoTotais.hidden = true;
+      els.resultadoTipo.textContent = "";
+      els.resultadoValor.textContent = "";
       els.resultadoMsg.textContent = resultado.erro;
+      els.resultadoParcial.hidden = true;
+      els.resultadoParcial.textContent = "";
       els.resultadoLink.hidden = true;
       anunciar(resultado.erro);
       return;
     }
-    if (resultado.tipo === "sobra") els.resultadoTipo.textContent = "Sobra";
-    else if (resultado.tipo === "falta") els.resultadoTipo.textContent = "Falta";
-    else els.resultadoTipo.textContent = "Saldo";
+    if (resultado.parcial) {
+      els.resultadoTotais.hidden = true;
+      els.resultadoTipo.textContent = "";
+      els.resultadoValor.textContent = "";
+      els.resultadoMsg.textContent = "";
+      els.resultadoParcial.hidden = false;
+      els.resultadoParcial.textContent = resultado.notaParcial;
+      els.resultadoLink.hidden = true;
+      anunciar(resultado.notaParcial);
+      return;
+    }
+    els.resultadoTotais.hidden = false;
+    if (resultado.tipo === "sobra") els.resultadoTipo.textContent = "Sobra:";
+    else if (resultado.tipo === "falta") els.resultadoTipo.textContent = "Falta:";
+    else els.resultadoTipo.textContent = "Saldo:";
     els.resultadoValor.textContent = resultado.valor;
     els.resultadoMsg.textContent = resultado.mensagem;
+    els.resultadoParcial.hidden = true;
+    els.resultadoParcial.textContent = "";
     els.resultadoLink.hidden = !resultado.linkEpisodio1;
     anunciar(resultado.titulo + " " + resultado.mensagem);
   }

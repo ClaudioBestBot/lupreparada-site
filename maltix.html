@@ -63,7 +63,7 @@
 
     <section id="calculadora" hidden aria-labelledby="calc-titulo">
       <h2 id="calc-titulo">Calculadora da família</h2>
-      <p class="intro">Some o mês da casa com calma. Os campos são opcionais e ficam só neste aparelho.</p>
+      <p class="intro">Some o mês da casa com calma. Os três valores ficam só neste aparelho. Zero digitado vale como preenchido.</p>
       <form class="calculator" id="form-calc" novalidate>
         <div class="fields">
           <label class="field" for="calc-renda">Renda do mês da casa (R$)
@@ -79,12 +79,14 @@
         </div>
         <button type="submit">Calcular</button>
         <button type="button" class="limpar" id="btn-limpar-calc">Limpar</button>
+        <p class="note" id="calc-pedido" hidden>Preencha os valores para calcular.</p>
         <section class="results" id="resultado-calc" aria-live="polite" hidden>
           <h2>Para o mês informado</h2>
-          <div class="totals">
+          <div class="totals" id="resultado-totais">
             <div class="total"><strong id="resultado-tipo">Resultado</strong><output id="resultado-valor"></output></div>
           </div>
           <p class="note" id="resultado-msg"></p>
+          <p class="note" id="resultado-parcial" hidden></p>
           <p class="resultado-link" id="resultado-link" hidden><a href="maltix.html?ep=01">Abrir o episódio 1</a></p>
         </section>
         <p class="note" id="aviso-calc">Os números ficam só no seu aparelho e não são enviados nem guardados. Conteúdo educativo, não é orientação financeira individual.</p>

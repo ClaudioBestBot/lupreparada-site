@@ -1,0 +1,777 @@
+{
+  "versao": "1.0.0",
+  "titulo": "Converse com o Maltix",
+  "subtitulo": "Uma jornada do conhecimento",
+  "aviso": "Conteúdo educativo. Não substitui orientação financeira ou jurídica individual. Não compartilhe faturas nem dados pessoais.",
+  "guia": "Maltix: Contas em Ordem — guia da família",
+  "entradas": {
+    "01": "fatura_inicio",
+    "02": "lista",
+    "03": "ordem",
+    "04": "pedido",
+    "05": "orcamento",
+    "06": "juros",
+    "07": "canal",
+    "08": "conta",
+    "09": "familia",
+    "10": "pausar"
+  },
+  "titulos": {
+    "01": "Dá pra olhar pra essa fatura",
+    "02": "Quanto você deve de verdade?",
+    "03": "Qual dívida morde mais?",
+    "04": "Peça o demonstrativo por escrito",
+    "05": "Primeiro o orçamento, depois o banco",
+    "06": "Esses juros são abusivos?",
+    "07": "O banco não respondeu?",
+    "08": "A calculadora familiar",
+    "09": "Todo mundo ajuda a economizar",
+    "10": "Espera um pouquinho antes de comprar"
+  },
+  "telas": [
+    {
+      "id": "fatura_inicio",
+      "episodio": "01",
+      "texto": "Oi, eu sou o Maltix! Se abrir a fatura dá um aperto, vamos devagar. Hoje só precisamos encontrar o valor total. Vamos olhar suas contas juntos?",
+      "opcoes": [
+        {
+          "rotulo": "Vou abrir a fatura",
+          "destino": "fatura_total"
+        },
+        {
+          "rotulo": "Quero ver um exemplo",
+          "destino": "exemplo"
+        },
+        {
+          "rotulo": "Prefiro parar por aqui",
+          "destino": "pausa"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "fatura_total",
+      "episodio": "01",
+      "texto": "Abra a fatura fechada no aplicativo oficial ou no papel. Procure “Total da fatura” ou “Valor total”. O pagamento mínimo é só uma parte. Encontrou o total? Guarde o valor com você.",
+      "opcoes": [
+        {
+          "rotulo": "Encontrei o total na minha fatura",
+          "destino": "coragem"
+        },
+        {
+          "rotulo": "Ainda tenho dúvida",
+          "destino": "exemplo"
+        },
+        {
+          "rotulo": "Agora não",
+          "destino": "pausa"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "exemplo",
+      "episodio": "01",
+      "texto": "Imagine uma fatura com total de R$ 800 e pagamento mínimo de R$ 120. Qual é o valor total?",
+      "opcoes": [
+        {
+          "rotulo": "R$ 800",
+          "destino": "acerto"
+        },
+        {
+          "rotulo": "R$ 120",
+          "destino": "ajuda"
+        },
+        {
+          "rotulo": "Pausar",
+          "destino": "pausa"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "acerto",
+      "episodio": "01",
+      "texto": "Isso! R$ 800 é o total do exemplo. Na sua fatura, procure o campo do total. Não precisa me dizer o valor.",
+      "opcoes": [
+        {
+          "rotulo": "Encontrei o total na minha fatura",
+          "destino": "coragem"
+        },
+        {
+          "rotulo": "Vou ficar só no exemplo",
+          "destino": "pausa"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "ajuda",
+      "episodio": "01",
+      "texto": "É fácil confundir. R$ 120 é o mínimo. O total do exemplo é R$ 800. Na sua fatura, procure o campo do total. Não precisa me dizer o valor.",
+      "opcoes": [
+        {
+          "rotulo": "Encontrei o total na minha fatura",
+          "destino": "coragem"
+        },
+        {
+          "rotulo": "Vou ficar só no exemplo",
+          "destino": "pausa"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "pausa",
+      "episodio": "01",
+      "texto": "Tudo bem. Quando quiser voltar, procure o campo “Total da fatura”. Você pode ir no seu ritmo.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "coragem",
+      "episodio": "01",
+      "texto": "Você encontrou o total da sua fatura. Esse foi o passo de hoje! A Moeda Coragem é simbólica. Não é dinheiro nem prêmio.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": "Coragem",
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "lista",
+      "episodio": "02",
+      "texto": "Comece com uma linha por dívida. Anote o credor, o saldo atualizado e se há atraso. O que está faltando?",
+      "opcoes": [
+        {
+          "rotulo": "Não sei se listei tudo",
+          "destino": "registro"
+        },
+        {
+          "rotulo": "Não reconheço uma cobrança",
+          "destino": "contestar"
+        },
+        {
+          "rotulo": "Já tenho a lista",
+          "destino": "conferir"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Registrato",
+          "url": "https://www.bcb.gov.br/meubc/registrato",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "episodio": "02",
+      "texto": "Consulte o relatório de Empréstimos e Financiamentos no Registrato. Ele pode ter defasagem e não cobre todas as contas. Confira o saldo com cada credor e inclua contas fora dos bancos.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Registrato",
+          "url": "https://www.bcb.gov.br/meubc/registrato",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "contestar",
+      "episodio": "02",
+      "texto": "Antes de pagar, procure o credor pelo aplicativo oficial. Peça a origem da cobrança e guarde o protocolo. Nunca passe senhas ou códigos por mensagem.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Registrato",
+          "url": "https://www.bcb.gov.br/meubc/registrato",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "conferir",
+      "episodio": "02",
+      "texto": "Confira se a mesma dívida aparece no cartão e no acordo que a substituiu. Some só os saldos ainda devidos, sem duplicar valores.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Registrato",
+          "url": "https://www.bcb.gov.br/meubc/registrato",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "ordem",
+      "episodio": "03",
+      "texto": "Antes de comparar os juros, existe aviso de corte de serviço essencial ou risco de perder um bem em garantia?",
+      "opcoes": [
+        {
+          "rotulo": "Sim, há risco imediato",
+          "destino": "urgente"
+        },
+        {
+          "rotulo": "Não, quero comparar os custos",
+          "destino": "custos"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "urgente",
+      "episodio": "03",
+      "texto": "Confira o prazo do aviso hoje. Procure o canal oficial do responsável agora e peça por escrito as opções para evitar o corte ou a perda do bem. Se houver prazo judicial, busque orientação jurídica hoje.",
+      "opcoes": [],
+      "urgencia": "hoje",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "custos",
+      "episodio": "03",
+      "texto": "Preserve o básico e os pagamentos já assumidos. Se sobrar dinheiro, compare taxas no mesmo período. Entre dívidas de risco semelhante, antecipar a de maior taxa costuma poupar mais juros. Confira o desconto para antecipação.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "pedido",
+      "episodio": "04",
+      "texto": "Você pode pedir os detalhes antes de decidir. O que precisa conferir?",
+      "opcoes": [
+        {
+          "rotulo": "O saldo",
+          "destino": "saldo"
+        },
+        {
+          "rotulo": "Uma proposta",
+          "destino": "acordo"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "saldo",
+      "episodio": "04",
+      "texto": "Mensagem para o canal oficial do credor — “Por favor, enviem o demonstrativo atualizado com valor original, pagamentos, juros, multas e saldo devedor.” Guarde o protocolo.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "acordo",
+      "episodio": "04",
+      "texto": "“Podem enviar a entrada, as parcelas, os vencimentos, o total a pagar e as regras em caso de atraso?” Se houver novo crédito, peça também o Custo Efetivo Total (CET).",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "orcamento",
+      "episodio": "05",
+      "texto": "Da renda líquida, desconte despesas essenciais, pagamentos assumidos e uma margem para imprevistos. Sobrou algum valor?",
+      "opcoes": [
+        {
+          "rotulo": "Sim",
+          "destino": "limite"
+        },
+        {
+          "rotulo": "Não",
+          "destino": "apoio"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "episodio": "05",
+      "texto": "A sobra é o limite para o conjunto dos novos acordos. Se sobram R$ 250, duas parcelas de R$ 150 já passam do limite em R$ 50. Peça uma alternativa que caiba no mês.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "apoio",
+      "episodio": "05",
+      "texto": "Você fez bem em conferir antes de aceitar. Proteja alimentação, moradia, saúde e transporte. Se as dívidas comprometem o básico, procure o Procon ou a Defensoria Pública para avaliar alternativas.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        },
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "juros",
+      "episodio": "06",
+      "texto": "Uma taxa alta merece atenção. Só comparar com uma média não resolve a questão jurídica. O que você tem em mãos?",
+      "opcoes": [
+        {
+          "rotulo": "Tenho o contrato",
+          "destino": "taxas"
+        },
+        {
+          "rotulo": "Só tenho a cobrança",
+          "destino": "contrato"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "taxas",
+      "episodio": "06",
+      "texto": "Compare a taxa contratada com a cobrada, na mesma modalidade e no mesmo período. Separe juros e outros encargos. Se houver diferença sem explicação, peça revisão por escrito e consulte o Procon.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "contrato",
+      "episodio": "06",
+      "texto": "Solicite uma cópia do contrato e o cálculo detalhado da cobrança. Guarde a resposta para pedir orientação ao Procon se a dúvida continuar.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 3",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "canal",
+      "episodio": "07",
+      "texto": "Guarde as datas e o protocolo do atendimento. Consulte o Consumidor.gov.br. A instituição participa?",
+      "opcoes": [
+        {
+          "rotulo": "Sim",
+          "destino": "portal"
+        },
+        {
+          "rotulo": "Não ou não encontrei",
+          "destino": "procon"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Senacon",
+          "titulo": "Consumidor.gov.br",
+          "url": "https://www.consumidor.gov.br/",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "episodio": "07",
+      "texto": "No Consumidor.gov.br, descreva o problema e o que espera como solução. Não inclua CPF, número de conta ou imagens de faturas no relato público.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Senacon",
+          "titulo": "Consumidor.gov.br",
+          "url": "https://www.consumidor.gov.br/",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "procon",
+      "episodio": "07",
+      "texto": "Procure o Procon da sua cidade ou estado pelo site oficial. Separe contrato e protocolos para o atendimento reservado.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Senacon",
+          "titulo": "Consumidor.gov.br",
+          "url": "https://www.consumidor.gov.br/",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "conta",
+      "episodio": "08",
+      "texto": "Exemplo fictício. Entram R$ 3.000. Saem R$ 2.300 para o básico, R$ 300 para acordos e R$ 150 para imprevistos. Quanto sobra?",
+      "opcoes": [
+        {
+          "rotulo": "R$ 250",
+          "destino": "certo"
+        },
+        {
+          "rotulo": "R$ 400",
+          "destino": "margem"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "certo",
+      "episodio": "08",
+      "texto": "Isso! R$ 250 é a sobra total do mês. Repita a conta no papel com uma renda realista e inclua cada despesa uma só vez.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "margem",
+      "episodio": "08",
+      "texto": "Antes de separar a margem, sobram R$ 400. Reservando R$ 150 para imprevistos, ficam R$ 250. Experimente repetir a conta no papel.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "familia",
+      "episodio": "09",
+      "texto": "Uma tarefa pequena já ajuda. Qual experiência combina com a sua casa nesta semana?",
+      "opcoes": [
+        {
+          "rotulo": "Planejar o mercado",
+          "destino": "mercado"
+        },
+        {
+          "rotulo": "Revisar assinaturas",
+          "destino": "assinaturas"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "mercado",
+      "episodio": "09",
+      "texto": "Antes da compra, confiram juntos a despensa e façam uma lista do que falta. No fim da semana, vejam se houve menos desperdício. Sem procurar culpados.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "assinaturas",
+      "episodio": "09",
+      "texto": "Escolham um serviço pouco usado. Confiram com quem usa, verifiquem multas e decidam juntos se vale manter. Não precisam revelar a renda de ninguém.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 2",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "pausar",
+      "episodio": "10",
+      "texto": "A oferta termina hoje. Você precisa do produto agora ou pode esperar?",
+      "opcoes": [
+        {
+          "rotulo": "Posso esperar",
+          "destino": "esperar"
+        },
+        {
+          "rotulo": "É uma necessidade",
+          "destino": "preciso"
+        }
+      ],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 4",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "esperar",
+      "episodio": "10",
+      "texto": "Anote o preço e volte amanhã. Se ainda fizer sentido, compare o total com frete e confira se cabe no orçamento. Você pode decidir deixar para depois.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 4",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "preciso",
+      "episodio": "10",
+      "texto": "Se é essencial, compare o preço final e o prazo de entrega. Confira quanto vai sobrar para as outras necessidades antes de decidir.",
+      "opcoes": [],
+      "urgencia": "normal",
+      "moeda": null,
+      "fontes": [
+        {
+          "orgao": "Banco Central do Brasil",
+          "titulo": "Caderno de Educação Financeira • Módulo 4",
+          "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+          "data_consulta": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

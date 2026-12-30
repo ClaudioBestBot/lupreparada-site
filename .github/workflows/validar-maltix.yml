@@ -1,0 +1,17 @@
+name: Validar roteiro Maltix
+
+on:
+  pull_request:
+    paths:
+      - "maltix/**"
+      - "tools/validar_maltix.py"
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar maltix-roteiro.v1.json
+        run: python3 tools/validar_maltix.py maltix/maltix-roteiro.v1.json

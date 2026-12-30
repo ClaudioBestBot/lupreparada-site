@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4B2A5E">
+  <meta name="description" content="Converse com o Maltix: guia rápido grátis para organizar as contas um passo de cada vez, com calma e sem julgamento. Inclui a Calculadora da família.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="maltix.css">
+  <title>Converse com o Maltix · Lu Preparada</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Lu Preparada — início"><span class="brand-mark" aria-hidden="true">LP</span><span>Lu Preparada</span></a>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="kit-72h.html">Kit 72h</a><a href="dicas.html">Dicas da Lu</a><a href="calculadora.html">Calculadora</a><a href="ebook.html">Guia</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-texto">
+        <p class="subtitulo" id="subtitulo">Uma jornada do conhecimento</p>
+        <h1 id="titulo-jornada">Converse com o Maltix</h1>
+      </div>
+      <picture class="avatar" id="avatar-topo">
+        <source srcset="assets/maltix/maltix-rosto-256.webp" type="image/webp">
+        <img src="assets/maltix/maltix-rosto-256.png" alt="Maltix, robô roxo e branco" width="96" height="96" decoding="async">
+      </picture>
+    </div>
+
+    <p class="status" id="status" hidden></p>
+
+    <section class="painel" id="menu" hidden aria-labelledby="menu-titulo">
+      <h2 id="menu-titulo">Escolha um episódio</h2>
+      <p class="menu-intro">Cada episódio é um passo curto. Você pode voltar, trocar de assunto ou sair quando quiser.</p>
+      <p class="atalho-calc"><a class="botao" href="maltix.html?calc=1">Calculadora da família</a></p>
+      <p class="atalho-calc"><a class="botao botao-secundario" href="downloads/maltix-contas-em-ordem-guia-da-familia.pdf" download="maltix-contas-em-ordem-guia-da-familia.pdf">Baixar guia do Maltix (PDF · ~1 MB)</a></p>
+      <ol class="lista-episodios" id="lista-episodios"></ol>
+    </section>
+
+    <section class="painel conversa" id="conversa" hidden>
+      <p class="episodio-kicker" id="episodio-kicker"></p>
+      <h2 id="titulo-episodio"></h2>
+      <div class="fala">
+        <picture class="avatar-fala" id="avatar-fala">
+          <source srcset="assets/maltix/maltix-rosto-256.webp" type="image/webp" id="avatar-fala-webp">
+          <img src="assets/maltix/maltix-rosto-256.png" alt="Maltix, robô roxo e branco" width="72" height="72" decoding="async" id="avatar-fala-img">
+        </picture>
+        <p class="texto-tela" id="texto-tela" tabindex="-1"></p>
+      </div>
+      <div class="opcoes" id="opcoes" role="group" aria-label="Opções da conversa"></div>
+      <div class="moeda" id="moeda" hidden>
+        <picture id="moeda-arte" hidden>
+          <source srcset="assets/maltix/moeda-coragem-256.webp" type="image/webp">
+          <img src="assets/maltix/moeda-coragem-256.png" alt="Face da Moeda Coragem, com o texto Maltix Coragem" width="128" height="128" decoding="async">
+        </picture>
+        <p class="moeda-nome" id="moeda-nome"></p>
+        <p class="moeda-aviso" id="moeda-aviso">Moeda simbólica: marca uma conquista e não representa dinheiro, prêmio nem sorteio.</p>
+      </div>
+      <div class="acoes-finais" id="acoes-finais" hidden>
+        <button type="button" class="botao" id="btn-outro-caminho">Explorar outro caminho</button>
+        <a class="botao botao-secundario" href="maltix.html?calc=1">Calculadora da família</a>
+        <a class="botao botao-secundario" id="btn-guia-final" href="downloads/maltix-contas-em-ordem-guia-da-familia.pdf" download="maltix-contas-em-ordem-guia-da-familia.pdf" hidden>Baixar guia do Maltix (PDF · ~1 MB)</a>
+        <a class="botao botao-secundario" href="index.html">Voltar à Lu Preparada</a>
+      </div>
+    </section>
+
+    <section id="calculadora" hidden aria-labelledby="calc-titulo">
+      <h2 id="calc-titulo">Calculadora da família</h2>
+      <p class="intro">Some o mês da casa com calma. Os três valores ficam só neste aparelho. Zero digitado vale como preenchido.</p>
+      <form class="calculator" id="form-calc" novalidate>
+        <div class="fields">
+          <label class="field" for="calc-renda">Renda do mês da casa (R$)
+            <input id="calc-renda" name="renda" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+          <label class="field" for="calc-gastos">Gastos essenciais do mês (R$)
+            <span class="campo-ajuda">Moradia, contas de casa, alimentação, transporte e saúde.</span>
+            <input id="calc-gastos" name="gastos" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+          <label class="field" for="calc-dividas">Parcelas e dívidas do mês (R$)
+            <input id="calc-dividas" name="dividas" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <button type="submit">Calcular</button>
+        <button type="button" class="limpar" id="btn-limpar-calc">Limpar</button>
+        <p class="note" id="calc-pedido" hidden>Preencha os valores para calcular.</p>
+        <section class="results" id="resultado-calc" aria-live="polite" hidden>
+          <h2>Para o mês informado</h2>
+          <div class="totals" id="resultado-totais">
+            <div class="total"><strong id="resultado-tipo">Resultado</strong><output id="resultado-valor"></output></div>
+          </div>
+          <p class="note" id="resultado-msg"></p>
+          <p class="note" id="resultado-parcial" hidden></p>
+          <p class="resultado-link" id="resultado-link" hidden><a href="maltix.html?ep=01">Abrir o episódio 1</a></p>
+        </section>
+        <p class="note" id="aviso-calc">Os números ficam só no seu aparelho e não são enviados nem guardados. Conteúdo educativo, não é orientação financeira individual.</p>
+      </form>
+    </section>
+
+    <section class="painel" id="preparacao" hidden>
+      <h2>A jornada está em preparação.</h2>
+      <p>Volte daqui a pouco. Enquanto isso, você pode seguir pela página da Lu.</p>
+      <p class="atalho-calc"><a class="botao" href="maltix.html?calc=1">Calculadora da família</a></p>
+      <a class="botao botao-secundario" href="index.html">Voltar à Lu Preparada</a>
+    </section>
+
+    <div class="sr-only" id="anuncio" aria-live="polite"></div>
+
+    <nav class="controles" id="controles" aria-label="Navegação da jornada">
+      <button type="button" class="botao botao-secundario" id="btn-voltar">Voltar</button>
+      <button type="button" class="botao botao-secundario" id="btn-episodios">Ver os episódios</button>
+      <a class="botao botao-secundario" href="index.html">Início</a>
+    </nav>
+  </main>
+  <footer>
+    <section class="fontes" id="fontes" hidden aria-labelledby="fontes-titulo">
+      <h2 id="fontes-titulo">Fontes deste episódio</h2>
+      <ul id="lista-fontes"></ul>
+    </section>
+    <p class="aviso-educativo" id="aviso-educativo">Conteúdo educativo. Não substitui orientação financeira ou jurídica individual.</p>
+    <p class="rodape-marca"><strong>Lu Preparada</strong> · Preparado, não apavorado.</p>
+  </footer>
+  <noscript>
+    <p class="status">A jornada precisa de JavaScript. <a href="index.html">Voltar à Lu Preparada</a>.</p>
+  </noscript>
+  <script src="maltix-calc.js" defer></script>
+  <script src="maltix.js" defer></script>
+</body>
+</html>

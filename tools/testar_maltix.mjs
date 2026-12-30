@@ -135,9 +135,15 @@ async function main() {
     ok(await pagina.locator("#moeda").isHidden(), "a moeda não aparece antes da confirmação");
     await pagina.getByRole("button", { name: "Encontrei o total na minha fatura" }).click();
     ok(await pagina.locator("#moeda").isVisible(), "a moeda aparece na tela coragem");
-    ok((await pagina.locator("#moeda-nome").textContent()) === "Moeda Coragem: Enfrentei minhas contas", "texto da Moeda Coragem");
+    ok((await pagina.locator("#moeda-nome").textContent()) === "Moeda Coragem: Dei o primeiro passo para organizar minhas contas", "texto da Moeda Coragem");
+    ok(!(await pagina.locator("body").innerText()).includes("Enfrentei minhas contas"), "nome antigo da moeda não aparece na tela da moeda");
     ok((await pagina.locator("#moeda-aviso").textContent()).includes("Moeda simbólica"), "aviso de moeda simbólica");
     ok(await pagina.getByRole("link", { name: "Calculadora da família" }).isVisible(), "tela final oferece a calculadora");
+    const guiaFinal = pagina.locator("#btn-guia-final");
+    ok(await guiaFinal.isVisible(), "tela da moeda oferece o guia do Maltix");
+    ok((await guiaFinal.getAttribute("download")) === "maltix-contas-em-ordem-guia-da-familia.pdf", "guia da moeda usa download");
+    ok((await guiaFinal.getAttribute("href")) === "downloads/maltix-contas-em-ordem-guia-da-familia.pdf", "guia aponta para o PDF local");
+    ok((await guiaFinal.textContent()).includes("~1 MB"), "botão mostra o tamanho do guia");
 
     await pagina.goto(`${BASE}/maltix.html?ep=01`, { waitUntil: "networkidle" });
     await pagina.getByRole("button", { name: "Vou abrir a fatura" }).click();
@@ -146,6 +152,15 @@ async function main() {
     await pagina.locator("#btn-episodios").click();
     ok(await pagina.locator("#menu").isVisible(), "Ver os episódios abre o menu");
     ok((await pagina.locator("#lista-episodios a").count()) === 10, "menu com 10 episódios");
+    const guiaMenu = pagina.locator("#menu").getByRole("link", { name: /Baixar guia do Maltix/ });
+    ok(await guiaMenu.isVisible(), "menu oferece o guia do Maltix");
+    ok((await guiaMenu.getAttribute("download")) === "maltix-contas-em-ordem-guia-da-familia.pdf", "guia do menu usa download");
+    const pdf = await pagina.request.get(`${BASE}/downloads/maltix-contas-em-ordem-guia-da-familia.pdf`);
+    ok(pdf.ok(), "PDF do guia responde no mesmo site");
+    const pdfBytes = await pdf.body();
+    ok(pdfBytes.subarray(0, 5).toString() === "%PDF-", "arquivo baixado é PDF");
+    const { createHash } = await import("node:crypto");
+    ok(createHash("md5").update(pdfBytes).digest("hex") === "5f54943f0b9d5beb43f5f99976aab7e3", "MD5 do PDF do guia confere");
 
     for (const ep of ["02", "03", "04", "05", "06", "07", "08", "09", "10"]) {
       await pagina.goto(`${BASE}/maltix.html?ep=${ep}`, { waitUntil: "networkidle" });
@@ -335,6 +350,18 @@ async function main() {
       }
     }
     ok(percorridos === 32, `32 percursos percorridos (${percorridos})`);
+
+    for (const url of [`${BASE}/index.html`, `${BASE}/maltix.html`, `${BASE}/maltix.html?ep=01`, `${BASE}/maltix.html?calc=1`]) {
+      await pagina.goto(url, { waitUntil: "networkidle" });
+      ok(!(await pagina.locator("body").innerText()).includes("Enfrentei minhas contas"), `nome antigo ausente em ${url.replace(BASE, "")}`);
+    }
+    await pagina.goto(`${BASE}/maltix.html?ep=01`, { waitUntil: "networkidle" });
+    await pagina.getByRole("button", { name: "Vou abrir a fatura" }).click();
+    await pagina.getByRole("button", { name: "Encontrei o total na minha fatura" }).click();
+    const telaMoeda = await pagina.locator("body").innerText();
+    ok(telaMoeda.includes("Moeda Coragem: Dei o primeiro passo para organizar minhas contas"), "tela da moeda usa o nome oficial");
+    ok(telaMoeda.includes("Moeda simbólica"), "aviso de moeda simbólica permanece");
+    ok(!telaMoeda.includes("Enfrentei minhas contas"), "nome antigo ausente na tela da moeda");
 
     const publicos = ["index.html", "maltix.html", "maltix.js", "maltix-calc.js", "maltix.css"];
     for (const arq of publicos) {

@@ -4,7 +4,7 @@
   var JSON_URL = "maltix/maltix-roteiro.v1.json";
   var AVISO_FIXO = "Conteúdo educativo. Não substitui orientação financeira ou jurídica individual.";
   var AVISO_MOEDA = "Moeda simbólica: marca uma conquista e não representa dinheiro, prêmio nem sorteio.";
-  var TEXTO_MOEDA_EP1 = "Moeda Coragem: Enfrentei minhas contas";
+  var TEXTO_MOEDA_EP1 = "Moeda Coragem: Dei o primeiro passo para organizar minhas contas";
   var EPS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"];
 
   var dados = null;
@@ -30,6 +30,7 @@
     moedaNome: document.getElementById("moeda-nome"),
     moedaAviso: document.getElementById("moeda-aviso"),
     acoesFinais: document.getElementById("acoes-finais"),
+    btnGuiaFinal: document.getElementById("btn-guia-final"),
     preparacao: document.getElementById("preparacao"),
     calculadora: document.getElementById("calculadora"),
     formCalc: document.getElementById("form-calc"),
@@ -261,12 +262,14 @@
       els.moeda.hidden = true;
       els.moedaArte.hidden = true;
       els.moedaNome.textContent = "";
+      if (els.btnGuiaFinal) els.btnGuiaFinal.hidden = true;
       return;
     }
     els.moedaNome.textContent = textoDaMoeda(info, tela);
     els.moedaAviso.textContent = AVISO_MOEDA;
     els.moedaArte.hidden = !temArteCoragem(info, tela);
     els.moeda.hidden = false;
+    if (els.btnGuiaFinal) els.btnGuiaFinal.hidden = false;
   }
 
   function renderOpcoes(tela) {
